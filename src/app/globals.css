@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   ClearTools — clean, fast, trustworthy. A utility palette: slate ink on a
+   soft off-white, one confident indigo accent, and a teal "safe" colour
+   reserved for the privacy guarantee.
+   ========================================================================= */
+
+:root {
+  --background: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f9fafb;
+  --ink: #0f172a;       /* slate-900 */
+  --muted: #64748b;     /* slate-500 */
+  --muted-soft: #94a3b8;
+  --border: #e6e8ee;
+  --border-strong: #d4d8e2;
+  --accent: #4f46e5;    /* indigo-600 */
+  --accent-ink: #4338ca;
+  --safe: #0d9488;      /* teal-600 — privacy */
+  --safe-soft: #ccfbf1;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-muted-soft: var(--muted-soft);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-safe: var(--safe);
+  --color-safe-soft: var(--safe-soft);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background:
+    radial-gradient(60rem 40rem at 88% -10%, rgba(79, 70, 229, 0.06), transparent 60%),
+    radial-gradient(50rem 40rem at -5% 0%, rgba(13, 148, 136, 0.05), transparent 55%),
+    var(--background);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* ---- Building blocks ----------------------------------------------------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 16px 36px -28px rgba(15, 23, 42, 0.28);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.7rem;
+  padding: 0.65rem 1.15rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+  cursor: pointer;
+}
+.btn:active { transform: translateY(0.5px); }
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 10px 22px -12px rgba(79, 70, 229, 0.7);
+}
+.btn-primary:hover { background: var(--accent-ink); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+.btn-ghost {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+}
+.btn-ghost:hover { border-color: var(--muted-soft); }
+.btn-ghost:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.dropzone {
+  border: 2px dashed var(--border-strong);
+  border-radius: 1rem;
+  background: var(--surface-2);
+  transition: border-color 0.15s ease, background 0.15s ease;
+  cursor: pointer;
+}
+.dropzone:hover { border-color: var(--muted-soft); }
+.dropzone[data-drag="true"] {
+  border-color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 6%, var(--surface));
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; }
+}
