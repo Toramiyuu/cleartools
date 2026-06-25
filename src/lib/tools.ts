@@ -26,10 +26,10 @@ export const TOOLS: Tool[] = [
   {
     slug: "split-pdf",
     name: "Split PDF",
-    tagline: "Extract or split pages",
+    tagline: "Extract the pages you need",
     description:
-      "Pull out the pages you need, or split one PDF into several. Coming soon.",
-    status: "soon",
+      "Open a PDF and pull out just the pages you want — e.g. 1-3, 5, 8 — into a new file. Nothing is uploaded.",
+    status: "live",
   },
   {
     slug: "compress-image",

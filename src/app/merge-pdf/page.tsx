@@ -3,7 +3,7 @@ import ToolShell from "@/components/ToolShell";
 import MergePdfTool from "@/components/MergePdfTool";
 
 export const metadata: Metadata = {
-  title: "Merge PDF — free, private, in your browser | ClearTools",
+  title: "Merge PDF — free, private, in your browser",
   description:
     "Combine multiple PDF files into one — 100% in your browser. Your PDFs are never uploaded to a server.",
 };

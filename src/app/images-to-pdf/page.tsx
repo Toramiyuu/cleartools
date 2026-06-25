@@ -3,7 +3,7 @@ import ToolShell from "@/components/ToolShell";
 import ImagesToPdfTool from "@/components/ImagesToPdfTool";
 
 export const metadata: Metadata = {
-  title: "Images to PDF — free, private, in your browser | ClearTools",
+  title: "Images to PDF — free, private, in your browser",
   description:
     "Combine PNG and JPG images into one PDF — 100% in your browser. Nothing is uploaded to a server.",
 };
